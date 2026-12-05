@@ -27,6 +27,8 @@ return {
 
                     dart = { "dart_format" },
 
+                    lua = { "stylua" },
+
                 },
 
                 format_on_save = {
