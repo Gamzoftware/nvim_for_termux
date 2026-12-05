@@ -1,10 +1,13 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+local all_modes = { "n", "v" }
 local map = vim.keymap.set
 
 -- Guardar
-map("n", "<leader>w", "<cmd>w<CR>")
+map("n", "<leader>w", function()
+    vim.cmd("w!")
+end)
 map("n", "<leader>q", "<cmd>q<CR>")
 
 -- Navegación entre ventanas
@@ -28,3 +31,7 @@ map("n", "<leader>ca", vim.lsp.buf.code_action)
 map("n", "<leader>f", function()
     vim.lsp.buf.format({ async = true })
 end)
+
+-- Hooks
+map(all_modes,"<esc><esc>", "<cmd>nohlsearch<CR>")
+map("n", "bd", "<cmd>bdelete<CR>")
