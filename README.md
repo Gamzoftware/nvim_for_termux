@@ -5,6 +5,8 @@ Neovim configuration for the Termux app
 - Bash
 - PHP
 - Python
+- Rust
+- Lua
 - Dart
 - JavaScript
 - SQL
@@ -24,7 +26,7 @@ Descargar ultima version](https://github.com/Gamzoftware/nvim_for_termux/archive
 [Notas de la version](https://github.com/Gamzoftware/nvim_for_termux/releases/latest/)
 
 ```bash
-git clone https://github.com/Gamzoftware/nvim_for_termux.git
+git clone -b stable https://github.com/Gamzoftware/nvim_for_termux.git
 ```
 
 3. Run the install script.
