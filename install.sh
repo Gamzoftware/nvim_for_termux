@@ -8,7 +8,7 @@ WORKDIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 apt -y update
 apt install -y neovim git curl unzip ripgrep build-essential ca-certificates \
     php composer python python-pip shellcheck shfmt termux-api \
-    nodejs-lts rust rust-analyzer lua-language-server
+    nodejs-lts rust rust-analyzer lua-language-server golang clang make
 #create ~/.bashrc if it doesn't exist
 if [[ ! -f $HOME/.bashrc ]]; then
     echo "" >>"$HOME/.bashrc"
