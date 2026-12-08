@@ -1,34 +1,35 @@
 return {
-    {
-        "mfussenegger/nvim-lint",
+	{
+		"mfussenegger/nvim-lint",
 
-        config = function()
+		config = function()
+			local lint = require("lint")
 
-            local lint = require("lint")
+			lint.linters_by_ft = {
 
-            lint.linters_by_ft = {
+				javascript = { "eslint_d" },
+				javascriptreact = { "eslint_d" },
+				typescript = { "eslint_d" },
+				typescriptreact = { "eslint_d" },
 
-                javascript = { "eslint_d" },
-                javascriptreact = { "eslint_d" },
-                typescript = { "eslint_d" },
-                typescriptreact = { "eslint_d" },
+				rust = { "clippy" },
 
-                sh = { "shellcheck" },
-                bash = { "shellcheck" },
+				python = { "pylint" },
 
-                sql = { "sqlfluff" },
+				sh = { "shellcheck" },
+				bash = { "shellcheck" },
 
-            }
+				sql = { "sqlfluff" },
+			}
 
-            vim.api.nvim_create_autocmd({
-                "BufWritePost",
-                "InsertLeave",
-            }, {
-                callback = function()
-                    lint.try_lint()
-                end,
-            })
-
-        end
-    }
+			vim.api.nvim_create_autocmd({
+				"BufWritePost",
+				"InsertLeave",
+			}, {
+				callback = function()
+					lint.try_lint()
+				end,
+			})
+		end,
+	},
 }

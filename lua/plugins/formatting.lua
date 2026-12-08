@@ -10,11 +10,15 @@ return {
 
                     php = { "php_cs_fixer" },
 
+                    python = { "black" },
+
                     javascript = { "prettier" },
                     javascriptreact = { "prettier" },
 
                     typescript = { "prettier" },
                     typescriptreact = { "prettier" },
+
+                    rust = { "rustfmt" },
 
                     json = { "prettier" },
                     html = { "prettier" },

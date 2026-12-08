@@ -8,21 +8,12 @@ WORKDIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 apt -y update
 apt install -y neovim git curl unzip ripgrep build-essential \
     php composer python python-pip shellcheck shfmt termux-api \
-    nodejs-lts
-#formatters
-npm install -g prettier
-npm install -g sql-formatter
-#js linter
-npm install -g eslint_d
-#php linter
-composer global require --dev phpstan/phpstan
-composer global require friendsofphp/php-cs-fixer
-#sql linter
-pip3 install --user sqlfluff
-#add .local/bin to bashrc
+    nodejs-lts rust rust-analyzer
+#create ~/.bashrc if it doesn't exist
 if [[ ! -f $HOME/.bashrc ]]; then
     echo "" >>"$HOME/.bashrc"
 fi
+#add .local/bin to bashrc
 has_local_bin_path=$(cat "$HOME/.bashrc" | while read line; do
     if [[ $line == *"export PATH="* ]]; then
         if [[ $line == *":\$HOME/.local/bin"* ]]; then
@@ -34,6 +25,38 @@ done)
 if [[ $has_local_bin_path != true ]]; then
     echo "export PATH=\"\$PATH:\$HOME/.local/bin\"" >>"$HOME/.bashrc"
 fi
+#add .cargo/bin to bashrc
+has_cargo_bin_path=$(cat "$HOME/.bashrc" | while read line; do
+    if [[ $line == *"export PATH="* ]]; then
+        if [[ $line == *":\$HOME/.cargo/bin"* ]]; then
+            echo true
+            break
+        fi
+    fi
+done)
+if [[ $has_cargo_bin_path != true ]]; then
+    echo "export PATH=\"\$PATH:\$HOME/.cargo/bin\"" >>"$HOME/.bashrc"
+fi
+#set PATH for current session
+if [[ "$PATH" != *"$HOME/.local/bin"* ]]; then
+    export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin"
+fi
+# formatters
+npm install -g prettier
+npm install -g sql-formatter
+npm install -g pyright typescript
+if ! command -v stylua >/dev/null 2>&1; then
+    cargo install stylua --locked
+fi
+#js linter
+npm install -g eslint_d typescript-language-server
+#php linter
+composer global require --dev phpstan/phpstan
+composer global require friendsofphp/php-cs-fixer
+#python linter
+pip3 install --user black
+#sql linter
+pip3 install --user sqlfluff
 
 # 1. Inicializa plugins de nvim
 if [[ -d "$HOME/.config/nvim" ]]; then

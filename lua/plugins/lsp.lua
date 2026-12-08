@@ -1,50 +1,56 @@
 return {
-    {
-        "neovim/nvim-lspconfig",
-        dependencies = {
-            "hrsh7th/cmp-nvim-lsp",
-            "williamboman/mason.nvim",
-            "williamboman/mason-lspconfig.nvim",
-        },
+	{
+		"neovim/nvim-lspconfig",
+		dependencies = {
+			"hrsh7th/cmp-nvim-lsp",
+			"williamboman/mason.nvim",
+			"williamboman/mason-lspconfig.nvim",
+		},
 
-        config = function()
+		config = function()
+			require("mason").setup()
 
-            require("mason").setup()
+			require("mason-lspconfig").setup({
+				ensure_installed = {
+					"intelephense",
+					"ts_ls",
+					"pyright",
+					"bashls",
+					"dartls",
+				},
 
-            require("mason-lspconfig").setup({
-                ensure_installed = {
-                    "intelephense",
-                    "ts_ls",
-                    "sqls",
-                    "bashls",
-                    "dartls",
-                },
+				automatic_enable = false,
+			})
 
-                automatic_enable = false,
-            })
+			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-            local capabilities =
-                require("cmp_nvim_lsp").default_capabilities()
+			vim.lsp.config("*", {
+				capabilities = capabilities,
+			})
 
-            vim.lsp.config("*", {
-                capabilities = capabilities,
-            })
+			-- PHP
+			vim.lsp.enable("intelephense")
 
-            -- PHP
-            vim.lsp.enable("intelephense")
+			-- JavaScript / TypeScript
+			vim.lsp.enable("ts_ls")
 
-            -- JavaScript / TypeScript
-            vim.lsp.enable("ts_ls")
+			-- Python
+			vim.lsp.enable("pyright")
 
-            -- SQL
-            vim.lsp.enable("sqls")
+			-- Rust
+			vim.lsp.enable("rust_analyzer")
 
-            -- Bash
-            vim.lsp.enable("bashls")
+			-- Lua
+			vim.lsp.enable("lua_ls")
 
-            -- Dart / Flutter
-            vim.lsp.enable("dartls")
+			-- SQL
+			vim.lsp.enable("sqls")
 
-        end
-    }
+			-- Bash
+			vim.lsp.enable("bashls")
+
+			-- Dart / Flutter
+			vim.lsp.enable("dartls")
+		end,
+	},
 }
