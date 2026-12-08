@@ -17,7 +17,7 @@ return {
 					"pyright",
 					"bashls",
 					"dartls",
-					"sqlls",
+					"sqls",
 				},
 
 				automatic_enable = false,
@@ -51,7 +51,7 @@ return {
 			vim.lsp.enable("dartls")
 
 			-- Sql
-			vim.lsp.enable("sqlls")
+			vim.lsp.enable("sqls")
 		end,
 	},
 }
