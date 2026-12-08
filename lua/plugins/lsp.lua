@@ -17,6 +17,7 @@ return {
 					"pyright",
 					"bashls",
 					"dartls",
+					"sqlls",
 				},
 
 				automatic_enable = false,
@@ -48,6 +49,9 @@ return {
 
 			-- Dart / Flutter
 			vim.lsp.enable("dartls")
+
+			-- Sql
+			vim.lsp.enable("sqlls")
 		end,
 	},
 }
