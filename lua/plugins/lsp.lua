@@ -43,9 +43,6 @@ return {
 			-- Lua
 			vim.lsp.enable("lua_ls")
 
-			-- SQL
-			vim.lsp.enable("sqls")
-
 			-- Bash
 			vim.lsp.enable("bashls")
 

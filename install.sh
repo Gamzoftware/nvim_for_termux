@@ -6,9 +6,9 @@ WORKDIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 
 # 0. Install dependencies
 apt -y update
-apt install -y neovim git curl unzip ripgrep build-essential \
+apt install -y neovim git curl unzip ripgrep build-essential ca-certificates \
     php composer python python-pip shellcheck shfmt termux-api \
-    nodejs-lts rust rust-analyzer
+    nodejs-lts rust rust-analyzer lua-language-server
 #create ~/.bashrc if it doesn't exist
 if [[ ! -f $HOME/.bashrc ]]; then
     echo "" >>"$HOME/.bashrc"
@@ -39,22 +39,23 @@ if [[ $has_cargo_bin_path != true ]]; then
 fi
 #set PATH for current session
 if [[ "$PATH" != *"$HOME/.local/bin"* ]]; then
-    export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin"
+    export PATH="$PATH:$HOME/.local/bin"
+fi
+if [[ "$PATH" != *"$HOME/.cargo/bin"* ]]; then
+    export PATH="$PATH:$HOME/.cargo/bin"
 fi
 # formatters
 npm install -g prettier
 npm install -g sql-formatter
 npm install -g pyright typescript
-if ! command -v stylua >/dev/null 2>&1; then
-    cargo install stylua --locked
-fi
+cargo install stylua --locked
 #js linter
 npm install -g eslint_d typescript-language-server
 #php linter
 composer global require --dev phpstan/phpstan
 composer global require friendsofphp/php-cs-fixer
 #python linter
-pip3 install --user black
+pip3 install --user black pylint
 #sql linter
 pip3 install --user sqlfluff
 
