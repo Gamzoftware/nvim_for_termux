@@ -14,25 +14,33 @@ return {
 			require("nvim-treesitter").setup({
 				install_dir = vim.fn.stdpath("data") .. "/site",
 			})
+			local tables = require("components.tables")
+			local lang_pattern = {
+				"php",
+				"python",
+				"rust",
+				"javascript",
+				"typescript",
+				"sql",
+				"bash",
+				"dart",
+				"lua",
+				"html",
+				"css",
+				"json",
+			}
+			require("nvim-treesitter").install(lang_pattern)
 
 			vim.api.nvim_create_autocmd("FileType", {
-				pattern = {
-					"php",
-					"python",
-					"rust",
-					"javascript",
+				pattern = tables.tables_concat(lang_pattern, {
+					"py",
+					"rs",
+					"js",
 					"javascriptreact",
-					"typescript",
+					"ts",
 					"typescriptreact",
-					"sql",
-					"bash",
 					"sh",
-					"dart",
-					"lua",
-					"html",
-					"css",
-					"json",
-				},
+				}),
 
 				callback = function()
 					vim.treesitter.start()
